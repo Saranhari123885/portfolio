@@ -1,0 +1,290 @@
+.heroContainer {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: #010204;
+}
+
+/* 1. Ambient Background Video (Blurred Mirror) */
+.ambientVideoWrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.45;
+  filter: blur(35px) brightness(0.6);
+  transform: scale(1.08) translate3d(0, 0, 0);
+}
+
+.videoElement {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 2. Cinematic Vignette & Gradients */
+.cinematicOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: 
+    radial-gradient(circle at center, transparent 30%, rgba(2, 4, 8, 0.95) 90%),
+    linear-gradient(to bottom, rgba(2, 4, 8, 0.8) 0%, transparent 20%, transparent 80%, rgba(2, 4, 8, 0.95) 100%);
+}
+
+/* Practical lights glow */
+.orangeGlow {
+  position: absolute;
+  top: -10%;
+  left: -10%;
+  width: 50%;
+  height: 50%;
+  background: radial-gradient(circle, rgba(255, 122, 0, 0.08) 0%, transparent 70%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.blueGlow {
+  position: absolute;
+  bottom: -10%;
+  right: -10%;
+  width: 50%;
+  height: 50%;
+  background: radial-gradient(circle, rgba(0, 229, 255, 0.06) 0%, transparent 70%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* 3. Foreground Video Frame (Holographic Card) */
+.foregroundCard {
+  position: relative;
+  z-index: 10;
+  width: 90%;
+  max-width: 460px;
+  aspect-ratio: 4 / 5;
+  background: rgba(6, 11, 25, 0.35);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 
+    0 24px 64px -16px rgba(0, 0, 0, 0.8),
+    inset 0 1px 1px rgba(255, 255, 255, 0.1),
+    0 0 40px rgba(255, 122, 0, 0.04);
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  transition: border-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+.foregroundCard:hover {
+  border-color: rgba(255, 122, 0, 0.35);
+  box-shadow: 
+    0 32px 80px -12px rgba(0, 0, 0, 0.9),
+    inset 0 1px 2px rgba(255, 122, 0, 0.15),
+    0 0 50px rgba(255, 122, 0, 0.08);
+}
+
+.foregroundVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.videoCardScrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(2, 4, 8, 0.75) 0%, rgba(2, 4, 8, 0.2) 40%, transparent 100%);
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* 4. Controls & Hints Overlay */
+.videoControls {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  right: 24px;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.controlButton {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(6, 11, 25, 0.65);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.controlButton:hover {
+  background: #fff;
+  color: #000;
+  border-color: #fff;
+  transform: scale(1.08);
+}
+
+.soundHint {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 10;
+  background: rgba(255, 122, 0, 0.15);
+  border: 1px solid rgba(255, 122, 0, 0.45);
+  color: #ff9a3c;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 0 15px rgba(255, 122, 0, 0.25);
+  pointer-events: none;
+}
+
+.soundHintPulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #ff7a00;
+  animation: pulse-ring 1.8s infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.9);
+    box-shadow: 0 0 0 0 rgba(255, 122, 0, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 8px rgba(255, 122, 0, 0);
+  }
+  100% {
+    transform: scale(0.9);
+    box-shadow: 0 0 0 0 rgba(255, 122, 0, 0);
+  }
+}
+
+/* 5. Typography Content Layout */
+.contentContainer {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.contentWrapper {
+  width: 100%;
+  max-width: 80rem; /* 7xl equivalent */
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* On desktop, align split content left and video right */
+@media (min-width: 1024px) {
+  .contentWrapper {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+    align-items: center;
+  }
+  
+  .textBlock {
+    max-width: 60%;
+    pointer-events: auto;
+  }
+
+  .videoContainer {
+    max-width: 40%;
+    pointer-events: auto;
+  }
+}
+
+/* 6. Scroll indicator */
+.scrollIndicator {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.scrollText {
+  font-family: monospace;
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.4);
+  text-transform: uppercase;
+}
+
+.scrollLine {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.4) 0%, transparent 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.scrollLineDot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  background-color: #ff7a00;
+  box-shadow: 0 0 8px #ff7a00;
+  animation: scroll-dot 2.2s infinite ease-in-out;
+}
+
+@keyframes scroll-dot {
+  0% {
+    top: -8px;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    top: 40px;
+    opacity: 0;
+  }
+}
