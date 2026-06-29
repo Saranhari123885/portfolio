@@ -131,7 +131,7 @@ export default function Home() {
                     Java Full Stack Developer & Cybersecurity Specialist
                   </p>
                   <p className="text-gray-400 text-xs sm:text-sm max-w-md mx-auto leading-relaxed font-light font-mono opacity-80">
-                    VEL TECH UNIVERSITY // CGPA: 9.01
+                    VEL TECH UNIVERSITY // 2026 BATCH // CGPA: 9.05
                   </p>
                 </div>
 

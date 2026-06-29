@@ -29,7 +29,7 @@ const otherProjects: Project[] = [
     icon: <Activity className="w-5 h-5 text-cyber-cyan" />,
     colorClass: "text-cyber-cyan",
     glowClass: "glass-card-glow-blue",
-    githubLink: "#",
+    githubLink: "https://github.com/Saranhari123885/seed-plant",
   },
   {
     id: "stegano-crypt",
@@ -40,7 +40,7 @@ const otherProjects: Project[] = [
     icon: <Lock className="w-5 h-5 text-cyber-purple" />,
     colorClass: "text-cyber-purple",
     glowClass: "glass-card-glow-purple",
-    githubLink: "#",
+    githubLink: "https://github.com/Saranhari123885/Steganographic-Cryptography-system-for-communication",
   },
   {
     id: "forensics-segmentation",
@@ -50,7 +50,7 @@ const otherProjects: Project[] = [
     icon: <ScanLine className="w-5 h-5 text-cyber-pink" />,
     colorClass: "text-cyber-pink",
     glowClass: "glass-card-glow-pink",
-    githubLink: "#",
+    githubLink: "https://github.com/Saranhari123885/Image-Segmentation-for-the-cyber-forensics",
   }
 ];
 
@@ -292,6 +292,8 @@ export default function Projects() {
                   </div>
                   <a
                     href={project.githubLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="text-gray-500 hover:text-white transition-colors"
                   >
                     <Github className="w-4 h-4" />

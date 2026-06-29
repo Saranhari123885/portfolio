@@ -131,7 +131,7 @@ export default function About() {
                 </div>
                 <div className="text-[9px] font-mono text-gray-500 flex justify-between">
                   <span>SYS_CORE_SECURE v2.4</span>
-                  <span>CGPA: 9.01</span>
+                  <span>CGPA: 9.05</span>
                 </div>
               </div>
             </div>
@@ -152,7 +152,7 @@ export default function About() {
               className="space-y-4 text-gray-300"
             >
               <p className="text-base sm:text-lg leading-relaxed font-light">
-                I am a passionate <strong className="text-cyber-cyan font-normal">Java Full Stack Developer</strong> pursuing my B.Tech in Computer Science and Engineering (<strong className="text-cyber-purple font-normal">Cyber Security</strong>) at <span className="text-white font-medium">Vel Tech University</span>, currently holding an outstanding academic standing with a CGPA of <strong className="text-white font-semibold">9.01</strong>.
+                I am a passionate <strong className="text-cyber-cyan font-normal">Java Full Stack Developer</strong> who graduated with a B.Tech in Computer Science and Engineering (<strong className="text-cyber-purple font-normal">Cyber Security</strong>) from <span className="text-white font-medium">Vel Tech University</span> (2026 Batch), holding an outstanding academic standing with a CGPA of <strong className="text-white font-semibold">9.05</strong>.
               </p>
               <p className="text-sm sm:text-base leading-relaxed text-gray-400">
                 My technical capability spans from building complex enterprise backends using Java and Spring Boot to crafting interactive, responsive client applications using React. I heavily incorporate cybersecurity principles in software engineering, prioritizing secure coding techniques, data confidentiality, and robust systems architecture.

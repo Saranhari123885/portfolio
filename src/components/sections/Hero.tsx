@@ -185,7 +185,7 @@ export default function Hero() {
               <div className="grid grid-cols-2 gap-6 relative z-10">
                 <div className="space-y-1">
                   <div className="text-3xl font-extrabold text-white font-futuristic">
-                    <Counter target="9.01" decimals={2} />
+                    <Counter target="9.05" decimals={2} />
                   </div>
                   <div className="text-xs text-gray-500 font-mono">B.Tech CGPA</div>
                 </div>
